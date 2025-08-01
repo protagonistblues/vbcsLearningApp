@@ -1,0 +1,256 @@
+{
+  "title": "main",
+  "description": "",
+  "variables": {
+    "departmentsListSDP": {
+      "defaultValue": {
+
+        "responseType": "getall_Departments",
+        "itemsPath": "items",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "id",
+            "name"
+          ]
+        },
+        "keyAttributes": "id",
+        "endpoint": "businessObjects/getall_Departments"
+      },
+      "type": "vb/ServiceDataProvider"
+    },
+    "employees": {
+      "type": "updateEmployeesRequest"
+    },
+    "employeesEditFormStatus": {
+      "type": "string",
+      "defaultValue": "pending"
+    },
+    "employeesETag": {
+      "type": "string"
+    },
+    "employeesListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "businessObjects/getall_Employees",
+        "keyAttributes": "id",
+        "itemsPath": "items",
+        "responseType": "getallEmployeesResponse",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "id",
+            "firstName",
+            "lastName"
+          ]
+        },
+        "filterCriterion": {
+          "op": "$eq",
+          "attribute": "department",
+          "value": "{{ $variables.searchDepartment }}"
+        },
+        "transforms": {
+          "request": {
+            "filter": "{{ $functions.processFilter }}"
+          }
+        }
+
+
+      }
+    },
+    "employeesListSDP_empId": {
+      "defaultValue": {
+        "endpoint": "businessObjects/getall_Employees",
+        "keyAttributes": "id",
+        "itemsPath": "items",
+        "responseType": "getallEmployeesResponse",
+        "filterCriterion": {
+          "op": "$eq",
+          "attribute": "id",
+          "value": "{{ $variables.searchEmpName }}"
+        },
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "id",
+            "lastName",
+            "firstName"
+          ]
+        }
+      },
+      "type": "vb/ServiceDataProvider"
+    },
+    "employeesListSDP2": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "businessObjects/getall_Employees",
+        "keyAttributes": "id",
+        "itemsPath": "items",
+        "responseType": "getallEmployeesResponse2",
+        "filterCriterion": {
+          "op": "$eq",
+          "attribute": "id",
+          "value": "{{ $variables.searchEmpName }}"
+        }
+      }
+    },
+    "fetchedEmployees": {
+      "type": "getEmployeesResponse"
+    },
+    "searchDepartment": {
+      "type": "string"
+    },
+    "searchEmpId": {
+      "type": "number"
+    },
+    "searchEmpName": {
+      "type": "number",
+      "input": "fromCaller"
+    },
+    "varFetchedEmpData": {
+      "type": "application:ojs/ojbufferingdataprovider",
+      "constructorParams": [
+        "{{ $variables.employeesListSDP2 }}",
+        null
+      ]
+    }
+
+  },
+  "metadata": {},
+  "types": {
+    "@decorators.getall_Departments": {
+      "endpoint": "getall_Departments",
+      "service": "businessObjects",
+      "path": "response"
+    },
+    "@decorators.getallEmployeesResponse": {
+      "endpoint": "getall_Employees",
+      "service": "businessObjects",
+      "path": "response"
+    },
+    "@decorators.getallEmployeesResponse2": {
+      "endpoint": "getall_Employees",
+      "service": "businessObjects",
+      "path": "response"
+    },
+    "@decorators.getEmployeesResponse": {
+      "endpoint": "get_Employees",
+      "service": "businessObjects",
+      "path": "response"
+    },
+    "@decorators.updateEmployeesRequest": {
+      "endpoint": "update_Employees",
+      "service": "businessObjects",
+      "path": "request"
+    },
+    "getall_Departments": {
+      "items": [
+        {
+          "createdBy": "string",
+          "creationDate": "string",
+          "id": "number",
+          "lastUpdateDate": "string",
+          "lastUpdatedBy": "string",
+          "location": "number",
+          "name": "string"
+        }
+      ]
+    },
+    "getallEmployeesResponse": {
+      "items": [
+        {
+          "createdBy": "string",
+          "creationDate": "string",
+          "department": "number",
+          "departmentsObject": "object",
+          "email": "string",
+          "firstName": "string",
+          "hireDate": "string",
+          "id": "number",
+          "lastName": "string",
+          "lastUpdateDate": "string",
+          "lastUpdatedBy": "string",
+          "phoneNumber": "string",
+          "salary": "string"
+        }
+      ]
+    },
+    "getallEmployeesResponse2": {
+      "items": [
+        {
+          "department": "number",
+          "email": "string",
+          "firstName": "string",
+          "id": "number",
+          "lastName": "string",
+          "phoneNumber": "string",
+          "salary": "string"
+        }
+      ]
+    },
+    "getEmployeesResponse": {
+      "email": "string"
+    },
+    "updateEmployeesRequest": {
+      "email": "string"
+    }
+
+  },
+  "eventListeners": {
+    "buttonAction": {
+      "chains": [
+        {
+          "chain": "resetSearchButtonActionChain"
+        }
+      ]
+    },
+    "saveButtonClicked": {
+      "chains": [
+        {
+          "chain": "saveEmployeesChain",
+          "parameters": {
+            "employeesId": "{{ $constants.empNameFetch }}"
+          }
+        }
+      ]
+    },
+    "vbEnter": {
+      "chains": [
+        {
+          "chain": "loadEmployeesChain",
+          "parameters": {
+            "employeesId": "{{ $constants.empNameFetch }}"
+          }
+        }
+      ]
+    }
+
+  },
+  "imports": {
+    "components": {
+      "oj-button": {
+        "path": "ojs/ojbutton"
+      },
+      "oj-form-layout": {
+        "path": "ojs/ojformlayout"
+      },
+      "oj-label": {
+        "path": "ojs/ojlabel"
+      },
+      "oj-select-single": {
+        "path": "ojs/ojselectsingle"
+      },
+      "oj-table": {
+        "path": "ojs/ojtable"
+      },
+      "oj-toolbar": {
+        "path": "ojs/ojtoolbar"
+      }
+
+   },
+    "modules": {
+      "ojValidationBase": {
+        "path": "ojs/ojvalidation-base"
+      }
+    }
+  },
+  "constants": {
+  }
+}

@@ -1,0 +1,112 @@
+{
+    "fields": [
+        {
+            "type": "number",
+            "name": "id",
+            "internal": false,
+            "key": true,
+            "oid": "e3c3dea3-4b25-4095-8070-d3b00ec26922",
+            "required": true,
+            "unique": true,
+            "displayLabel": "Id"
+        },
+        {
+            "type": "datetime",
+            "name": "creationDate",
+            "internal": false,
+            "oid": "5b8d763f-dd16-4f73-9289-d585d228659f",
+            "displayLabel": "Created",
+            "historyType": "timeCreated"
+        },
+        {
+            "type": "datetime",
+            "name": "lastUpdateDate",
+            "internal": false,
+            "oid": "2a3ec90f-b7cc-42cc-81cd-e103b8b77c13",
+            "displayLabel": "Last Updated",
+            "historyType": "timeUpdated"
+        },
+        {
+            "type": "string",
+            "name": "createdBy",
+            "internal": false,
+            "oid": "f137bee9-036b-4c78-bc5e-ffefeb9f1f61",
+            "displayLabel": "Created By",
+            "historyType": "createdBy"
+        },
+        {
+            "type": "string",
+            "name": "lastUpdatedBy",
+            "internal": false,
+            "oid": "cd00c4e9-0fe1-4f0f-b675-d83d4ee73495",
+            "displayLabel": "Last Updated By",
+            "historyType": "updatedBy"
+        },
+        {
+            "type": "number",
+            "name": "versionNumber",
+            "internal": false,
+            "oid": "733d7311-2328-4896-88a5-4963e15bb805",
+            "displayLabel": "Version Number",
+            "historyType": "versionNumber"
+        },
+        {
+            "type": "string",
+            "name": "firstName",
+            "oid": "bf7787e3-3df5-4bf4-b9a3-90aad35fb3b4",
+            "displayLabel": "first_name"
+        },
+        {
+            "type": "string",
+            "name": "lastName",
+            "oid": "e915bd40-a73c-4458-8259-ea994493b763",
+            "displayLabel": "last_name"
+        },
+        {
+            "type": "string",
+            "name": "email",
+            "oid": "9755bcd5-3cb8-435b-9a12-cee3f4be82c2",
+            "displayLabel": "email",
+            "format": "email"
+        },
+        {
+            "type": "string",
+            "name": "phoneNumber",
+            "oid": "b484d87d-0bea-4ddf-a0a3-92127bf99973",
+            "displayLabel": "phone_number",
+            "format": "phone"
+        },
+        {
+            "type": "date",
+            "name": "hireDate",
+            "oid": "2f1321e8-14e5-4b43-84db-4d09281e725e",
+            "displayLabel": "hire_date"
+        },
+        {
+            "type": "string",
+            "name": "salary",
+            "oid": "6a3ce6c0-1c88-4508-add0-ac9f9dad2859",
+            "displayLabel": "salary"
+        },
+        {
+            "type": "number",
+            "name": "department",
+            "oid": "aaa58101-bfbb-4b51-9393-64d937c25f94",
+            "displayLabel": "department"
+        }
+    ],
+    "name": "Employees",
+    "oid": "bd53dd65-a46e-4df1-acf3-8902bcd800ad",
+    "relationships": [
+        {
+            "name": "departmentsObject",
+            "reverseRelationship": "employeesCollection",
+            "targetEntity": "Departments",
+            "type": "outgoing",
+            "exposeAccessor": true,
+            "mappingField": "department",
+            "deleteRule": "restrict"
+        }
+    ],
+    "displayLabel": "Employees"
+}

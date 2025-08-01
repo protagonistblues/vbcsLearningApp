@@ -1,0 +1,40 @@
+
+<div class="oj-flex">
+  <div class="oj-flex-item oj-sm-12 oj-md-6">
+    <div></div>
+  </div>
+</div>
+<div class="oj-flex">
+  <div class="oj-flex-item oj-sm-12 oj-md-12">
+    <oj-form-layout columns="2">
+      <oj-select-single label-hint="Department" item-text="name" data="[[ $variables.departmentsListSDP ]]"
+        value="{{ $variables.searchDepartment }}"></oj-select-single>
+      <oj-select-single label-hint="Employee" item-text="[[$functions.getName]]"
+        value="{{ $variables.searchEmpName }}" data="[[$variables.employeesListSDP]]"
+        placeholder="Employee Name or Number" id="empNameSingleSelect">
+        <template slot="itemTemplate">
+          <oj-label id="idEmpNameLabel">
+            <oj-bind-text
+              value='[[ $current.data.id + " - " + $current.data.lastName + ", " + $current.data.firstName ]]'></oj-bind-text>
+          </oj-label>
+        </template>
+      </oj-select-single>
+      <oj-toolbar id="oj-toolbar-for-oj-form-layout-694834605-1" chroming="solid">
+        <div class="oj-flex">
+          <div class="oj-flex-item oj-sm-flex-initial oj-sm-align-self-flex-end">
+            <oj-button label="Save" disabled="[[ $variables.employeesEditFormStatus !== 'ready' ]]"
+              on-oj-action="[[$listeners.saveButtonClicked]]"></oj-button>
+          </div>
+        </div>
+        <oj-button label="Reset" on-oj-action="[[$listeners.buttonAction]]"></oj-button>
+      </oj-toolbar>
+    </oj-form-layout>
+  </div>
+</div>
+<div class="oj-flex">
+  <oj-table scroll-policy="loadMoreOnScroll" class="oj-flex-item oj-sm-12 oj-md-12"
+    data="[[ $variables.varFetchedEmpData.instance ]]"
+    columns='[{"field":"id","headerText":"Employee Number"},{"headerText":"Last Name","field":"lastName"},{"headerText":"First Name","field":"firstName"},{"headerText":"email","field":"email"},{"headerText":"phone_number","field":"phoneNumber"},{"headerText":"department","field":"department"},{"headerText":"salary","field":"salary"}]'></oj-table>
+</div>
+
+

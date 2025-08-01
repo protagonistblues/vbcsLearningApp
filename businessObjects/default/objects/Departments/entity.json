@@ -1,0 +1,87 @@
+{
+    "fields": [
+        {
+            "type": "number",
+            "name": "id",
+            "internal": false,
+            "key": true,
+            "oid": "74a943c4-dda7-49c2-8c42-a06005190220",
+            "required": true,
+            "unique": true,
+            "displayLabel": "Id"
+        },
+        {
+            "type": "datetime",
+            "name": "creationDate",
+            "internal": false,
+            "oid": "f67ef63b-2a8c-430e-aaa9-f5c0e8a840ba",
+            "displayLabel": "Created",
+            "historyType": "timeCreated"
+        },
+        {
+            "type": "datetime",
+            "name": "lastUpdateDate",
+            "internal": false,
+            "oid": "1d1ffcf5-cedf-45a8-893a-3519e3f58d40",
+            "displayLabel": "Last Updated",
+            "historyType": "timeUpdated"
+        },
+        {
+            "type": "string",
+            "name": "createdBy",
+            "internal": false,
+            "oid": "03e87358-68cd-4eac-a500-06c7e41be099",
+            "displayLabel": "Created By",
+            "historyType": "createdBy"
+        },
+        {
+            "type": "string",
+            "name": "lastUpdatedBy",
+            "internal": false,
+            "oid": "7c3e6060-40a7-4259-93b0-2355fa3ccfbe",
+            "displayLabel": "Last Updated By",
+            "historyType": "updatedBy"
+        },
+        {
+            "type": "number",
+            "name": "versionNumber",
+            "internal": false,
+            "oid": "5ba0eec5-36a9-4be0-a4cb-e0d79c209179",
+            "displayLabel": "Version Number",
+            "historyType": "versionNumber"
+        },
+        {
+            "type": "string",
+            "name": "name",
+            "oid": "a535bd75-4e4f-475e-ae19-a5bcdebf150d",
+            "displayLabel": "name"
+        },
+        {
+            "type": "number",
+            "name": "location",
+            "oid": "d3a1c99d-d9d0-4659-94a6-688e20590347",
+            "displayLabel": "location"
+        }
+    ],
+    "name": "Departments",
+    "oid": "19d0bcfb-a789-4bd8-9252-fa6ac60c13d1",
+    "relationships": [
+        {
+            "name": "employeesCollection",
+            "reverseRelationship": "departmentsObject",
+            "targetEntity": "Employees",
+            "type": "incoming",
+            "displayField": "name"
+        },
+        {
+            "name": "countriesObject",
+            "reverseRelationship": "departmentsCollection",
+            "targetEntity": "Countries",
+            "type": "outgoing",
+            "exposeAccessor": true,
+            "mappingField": "location",
+            "deleteRule": "restrict"
+        }
+    ],
+    "displayLabel": "Departments"
+}

@@ -1,0 +1,78 @@
+{
+    "fields": [
+        {
+            "type": "number",
+            "name": "id",
+            "internal": false,
+            "key": true,
+            "oid": "cb717ef3-dd40-4891-a699-81b1f880955c",
+            "required": true,
+            "unique": true,
+            "displayLabel": "Id"
+        },
+        {
+            "type": "datetime",
+            "name": "creationDate",
+            "internal": false,
+            "oid": "2ebf9e7a-2991-4db3-90ad-15214d65c234",
+            "displayLabel": "Created",
+            "historyType": "timeCreated"
+        },
+        {
+            "type": "datetime",
+            "name": "lastUpdateDate",
+            "internal": false,
+            "oid": "c9e7edf0-5402-4eee-8e88-0579efa0daef",
+            "displayLabel": "Last Updated",
+            "historyType": "timeUpdated"
+        },
+        {
+            "type": "string",
+            "name": "createdBy",
+            "internal": false,
+            "oid": "146e729c-bb13-44ad-8b96-fd77dd0dcfd4",
+            "displayLabel": "Created By",
+            "historyType": "createdBy"
+        },
+        {
+            "type": "string",
+            "name": "lastUpdatedBy",
+            "internal": false,
+            "oid": "0a937583-e221-4aa6-892f-47c05e4a2a49",
+            "displayLabel": "Last Updated By",
+            "historyType": "updatedBy"
+        },
+        {
+            "type": "number",
+            "name": "versionNumber",
+            "internal": false,
+            "oid": "b55c77d2-b026-44c3-aac7-7ee43547afbc",
+            "displayLabel": "Version Number",
+            "historyType": "versionNumber"
+        },
+        {
+            "type": "string",
+            "name": "city",
+            "oid": "4c7050a4-f7eb-4126-98da-6bce8ba02fad",
+            "displayLabel": "city"
+        },
+        {
+            "type": "string",
+            "name": "countryId",
+            "oid": "89247ed2-efe2-4751-a59f-f1309ca0bd0f",
+            "displayLabel": "country_id"
+        }
+    ],
+    "name": "Countries",
+    "oid": "728d43f5-d772-4f24-8302-f0f31e6a3dd8",
+    "relationships": [
+        {
+            "name": "departmentsCollection",
+            "reverseRelationship": "countriesObject",
+            "targetEntity": "Departments",
+            "type": "incoming",
+            "displayField": "city"
+        }
+    ],
+    "displayLabel": "Countries"
+}
