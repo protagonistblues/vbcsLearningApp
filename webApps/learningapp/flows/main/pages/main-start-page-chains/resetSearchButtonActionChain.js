@@ -25,6 +25,8 @@ define([
     '$variables.employeesListSDP_empId',
     '$variables.departmentsListSDP',
     '$variables.searchDepartment',
+    '$variables.currentEmployeeRowBuffer',
+    '$variables.varFetchedEmpData',
   ],
       });
     }

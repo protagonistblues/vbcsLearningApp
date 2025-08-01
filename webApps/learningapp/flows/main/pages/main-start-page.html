@@ -22,7 +22,7 @@
       <oj-toolbar id="oj-toolbar-for-oj-form-layout-694834605-1" chroming="solid">
         <div class="oj-flex">
           <div class="oj-flex-item oj-sm-flex-initial oj-sm-align-self-flex-end">
-            <oj-button label="Save" disabled="[[ $variables.employeesEditFormStatus !== 'ready' ]]"
+            <oj-button label="Search" disabled="[[ $variables.employeesEditFormStatus !== 'ready' ]]"
               on-oj-action="[[$listeners.saveButtonClicked]]"></oj-button>
           </div>
         </div>
@@ -33,8 +33,19 @@
 </div>
 <div class="oj-flex">
   <oj-table scroll-policy="loadMoreOnScroll" class="oj-flex-item oj-sm-12 oj-md-12"
-    data="[[ $variables.varFetchedEmpData.instance ]]"
-    columns='[{"field":"id","headerText":"Employee Number"},{"headerText":"Last Name","field":"lastName"},{"headerText":"First Name","field":"firstName"},{"headerText":"email","field":"email"},{"headerText":"phone_number","field":"phoneNumber"},{"headerText":"department","field":"department"},{"headerText":"salary","field":"salary"}]'></oj-table>
+    data="[[ $variables.fetchedEmpDataBDP.instance ]]"
+    columns='[{"field":"id","headerText":"Employee Number"},{"headerText":"Last Name","field":"lastName","template":"Last Name"},{"headerText":"First Name","field":"firstName"},{"headerText":"email","field":"email"},{"headerText":"phone_number","field":"phoneNumber"},{"headerText":"department","field":"department"},{"headerText":"salary","field":"salary"}]'
+    on-oj-before-row-edit-end="[[$listeners.tableBeforeRowEditEnd]]" edit-mode="rowEdit"
+    on-oj-before-row-edit="[[$listeners.tableBeforeRowEdit]]">
+    <template slot="Last Name">
+      <oj-bind-if test="[[ $current.mode === 'navigation' ]]">
+        <oj-bind-text value="[[$current.data]]"></oj-bind-text>
+      </oj-bind-if>
+      <oj-bind-if test="[[ $current.mode === 'edit' ]]">
+        <oj-input-text value="{{ $variables.currentEmployeeRowBuffer.lastName }}"></oj-input-text>
+      </oj-bind-if>
+    </template>
+  </oj-table>
 </div>
 
 

@@ -2,6 +2,9 @@
   "title": "main",
   "description": "",
   "variables": {
+    "currentEmployeeRowBuffer": {
+      "type": "updateEmployeesRequest"
+    },
     "departmentsListSDP": {
       "defaultValue": {
 
@@ -91,6 +94,13 @@
         }
       }
     },
+    "fetchedEmpDataBDP": {
+      "type": "application:ojs/ojbufferingdataprovider",
+      "constructorParams": [
+        "{{ $variables.employeesListSDP2 }}",
+        null
+      ]
+    },
     "fetchedEmployees": {
       "type": "getEmployeesResponse"
     },
@@ -103,13 +113,6 @@
     "searchEmpName": {
       "type": "number",
       "input": "fromCaller"
-    },
-    "varFetchedEmpData": {
-      "type": "application:ojs/ojbufferingdataprovider",
-      "constructorParams": [
-        "{{ $variables.employeesListSDP2 }}",
-        null
-      ]
     }
 
   },
@@ -189,7 +192,13 @@
       "email": "string"
     },
     "updateEmployeesRequest": {
-      "email": "string"
+      "department": "number",
+      "email": "string",
+      "firstName": "string",
+      "id": "number",
+      "lastName": "string",
+      "phoneNumber": "string",
+      "salary": "string"
     }
 
   },
@@ -207,6 +216,35 @@
           "chain": "saveEmployeesChain",
           "parameters": {
             "employeesId": "{{ $constants.empNameFetch }}"
+          }
+        }
+      ]
+    },
+    "tableBeforeRowEdit": {
+      "asyncBehavior": "enabled",
+      "chains": [
+        {
+          "chain": "employeeTableBeforeRowEditChain",
+          "parameters": {
+            "rowKey": "{{$event.detail.rowContext.status.rowKey}}",
+            "rowIndex": "{{$event.detail.rowContext.status.rowIndex}}",
+            "rowData": "{{$event.detail.rowContext.componentElement.getDataForVisibleRow($event.detail.rowContext.status.rowIndex).data}}"
+          }
+        }
+      ]
+    },
+    "tableBeforeRowEditEnd": {
+      "asyncBehavior": "enabled",
+      "chains": [
+        {
+          "chain": "employeeTableBeforeRowEditEndChain",
+          "parameters": {
+            "cancelEdit": "{{$event.detail.cancelEdit}}",
+            "rowKey": "{{$event.detail.rowContext.status.rowKey}}",
+            "rowIndex": "{{$event.detail.rowContext.status.rowIndex}}",
+            "rowData": "{{$event.detail.rowContext.componentElement.getDataForVisibleRow($event.detail.rowContext.status.rowIndex).data}}",
+            "currentRowBuffer": "{{ $variables.currentEmployeeRowBuffer }}",
+            "event": "{{ $event }}"
           }
         }
       ]
@@ -230,6 +268,9 @@
       },
       "oj-form-layout": {
         "path": "ojs/ojformlayout"
+      },
+      "oj-input-text": {
+        "path": "ojs/ojinputtext"
       },
       "oj-label": {
         "path": "ojs/ojlabel"
