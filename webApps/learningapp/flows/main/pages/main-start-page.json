@@ -94,12 +94,30 @@
         }
       }
     },
+    "fetchedEmpDataADP": {
+      "type": "vb/ArrayDataProvider2",
+      "defaultValue": {
+        "itemType": "updateEmployeesRequest"
+      }
+    },
     "fetchedEmpDataBDP": {
       "type": "application:ojs/ojbufferingdataprovider",
       "constructorParams": [
         "{{ $variables.employeesListSDP2 }}",
         null
       ]
+    },
+    "fetchedEmpDataSDP": {
+      "type": "vb/ArrayDataProvider2",
+      "defaultValue": {
+        "itemType": "updateEmployeesRequest",
+        "keyAttributes": "id",
+        "textFilterAttributes": [
+          "id",
+          "lastName",
+          "firstName"
+        ]
+      }
     },
     "fetchedEmployees": {
       "type": "getEmployeesResponse"
@@ -266,6 +284,9 @@
       "oj-button": {
         "path": "ojs/ojbutton"
       },
+      "oj-dialog": {
+        "path": "ojs/ojdialog"
+      },
       "oj-form-layout": {
         "path": "ojs/ojformlayout"
       },
@@ -283,6 +304,9 @@
       },
       "oj-toolbar": {
         "path": "ojs/ojtoolbar"
+      },
+      "oj-validation-group": {
+        "path": "ojs/ojvalidationgroup"
       }
 
    },

@@ -4,31 +4,31 @@
     <div></div>
   </div>
 </div>
-<div class="oj-flex">
+<div class="oj-flex" slot="search">
   <div class="oj-flex-item oj-sm-12 oj-md-12">
-    <oj-form-layout columns="2">
-      <oj-select-single label-hint="Department" item-text="name" data="[[ $variables.departmentsListSDP ]]"
-        value="{{ $variables.searchDepartment }}"></oj-select-single>
-      <oj-select-single label-hint="Employee" item-text="[[$functions.getName]]"
-        value="{{ $variables.searchEmpName }}" data="[[$variables.employeesListSDP]]"
-        placeholder="Employee Name or Number" id="empNameSingleSelect">
-        <template slot="itemTemplate">
-          <oj-label id="idEmpNameLabel">
-            <oj-bind-text
-              value='[[ $current.data.id + " - " + $current.data.lastName + ", " + $current.data.firstName ]]'></oj-bind-text>
-          </oj-label>
-        </template>
-      </oj-select-single>
-      <oj-toolbar id="oj-toolbar-for-oj-form-layout-694834605-1" chroming="solid">
-        <div class="oj-flex">
-          <div class="oj-flex-item oj-sm-flex-initial oj-sm-align-self-flex-end">
-            <oj-button label="Search" disabled="[[ $variables.employeesEditFormStatus !== 'ready' ]]"
-              on-oj-action="[[$listeners.saveButtonClicked]]"></oj-button>
-          </div>
-        </div>
-        <oj-button label="Reset" on-oj-action="[[$listeners.buttonAction]]"></oj-button>
-      </oj-toolbar>
-    </oj-form-layout>
+    <oj-validation-group id="search-form">
+      <oj-form-layout columns="2" direction="row" class="obj-formlayout-full-width">
+        <oj-select-single label-hint="Department" item-text="name" data="[[ $variables.departmentsListSDP ]]"
+          value="{{ $variables.searchDepartment }}"></oj-select-single>
+        <oj-select-single label-hint="Employee" item-text="[[$functions.getName]]"
+          value="{{ $variables.searchEmpName }}" data="[[$variables.employeesListSDP]]"
+          placeholder="Employee Name or Number" id="empNameSingleSelect">
+          <template slot="itemTemplate">
+            <oj-label id="idEmpNameLabel">
+              <oj-bind-text
+                value='[[ $current.data.id + " - " + $current.data.lastName + ", " + $current.data.firstName ]]'></oj-bind-text>
+            </oj-label>
+          </template>
+        </oj-select-single>
+      </oj-form-layout>
+    </oj-validation-group>    
+    <div class="oj-flex oj-sm-justify-context-flex-end">
+          <oj-button label="Search" chroming="callToAction" size="sm" class="oj-sm-align-self-center"
+          disabled="[[ $variables.employeesEditFormStatus !== 'ready' ]]"
+            on-oj-action="[[$listeners.saveButtonClicked]]"></oj-button>
+     <oj-button label="Reset" on-oj-action="[[$listeners.buttonAction]]" size="sm" chroming="callToAction"
+        class="oj-sm-align-self-center oj-sm-padding-2x-start"></oj-button>
+    </div>
   </div>
 </div>
 <div class="oj-flex">
@@ -47,5 +47,9 @@
     </template>
   </oj-table>
 </div>
+<oj-dialog dialog-title="Fetching Data" id="fetchDialog" resize-behavior="none">
+  <div slot="footer">
+  </div>
+</oj-dialog>
 
 
